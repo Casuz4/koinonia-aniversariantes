@@ -25,10 +25,10 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
-      - name: Instalar ImageMagick
+      - name: Instalar conversor SVG
         run: |
-          sudo apt-get update
-          sudo apt-get install -y imagemagick
+          python3 -m pip install --user cairosvg
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Instalar dependências Capacitor
         run: npm install
       - name: Preparar arquivos do aplicativo
@@ -40,14 +40,16 @@ jobs:
         run: npx cap add android
       - name: Aplicar ícone do Koinonia
         run: |
-          sizes=(mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192)
-          for item in "${sizes[@]}"; do
-            density="${item%%:*}"
-            size="${item##*:}"
-            mkdir -p "android/app/src/main/res/mipmap-${density}"
-            convert icons/android-icon.webp -resize "${size}x${size}" "android/app/src/main/res/mipmap-${density}/ic_launcher.png"
-            cp "android/app/src/main/res/mipmap-${density}/ic_launcher.png" "android/app/src/main/res/mipmap-${density}/ic_launcher_round.png"
-          done
+          python3 - <<'PY'
+          import cairosvg
+          import os
+          sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+          for density, size in sizes.items():
+              folder = f"android/app/src/main/res/mipmap-{density}"
+              os.makedirs(folder, exist_ok=True)
+              for name in ("ic_launcher.png", "ic_launcher_round.png"):
+                  cairosvg.svg2png(url="icons/koinonia.svg", write_to=f"{folder}/{name}", output_width=size, output_height=size)
+          PY
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
       - name: Sincronizar projeto
         run: npx cap sync android
