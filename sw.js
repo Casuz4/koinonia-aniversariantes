@@ -1,5 +1,5 @@
 /* Koinonia · Aniversariantes — PWA */
-const VERSION = 'koinonia-anv-1.5.2';
+const VERSION = 'koinonia-anv-1.5.3';
 const CORE = ['./','index.html','manifest.json','favicon.svg','icons/koinonia.svg','version.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
