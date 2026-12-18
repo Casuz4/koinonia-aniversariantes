@@ -34,3 +34,9 @@ Os dados pessoais não são enviados ao GitHub. Eles permanecem no navegador/dis
 - **Computador (Chrome/Edge):** use o ícone de instalação na barra de endereço ou o menu do navegador.
 
 O projeto atual é um PWA, não um APK. Para distribuir um APK Android, será necessário empacotar o PWA (por exemplo, com Trusted Web Activity/Bubblewrap) e configurar a assinatura Android.
+
+## Aplicativo Android (APK)
+
+O workflow **Koinonia Android APK** em GitHub Actions gera um APK de teste assinado com a chave debug do Android e publica o arquivo como artefato para download. A chave debug é recriada a cada execução; portanto, para atualizações instaláveis sobre uma versão anterior, será necessário configurar uma chave de assinatura permanente nos GitHub Secrets. O APK de teste é distribuído fora da Play Store e o Android poderá exibir avisos de segurança.
+
+Para baixar: abra **Actions → Koinonia Android APK → execução mais recente → Artifacts → Koinonia-Android-APK** e extraia o APK do ZIP.
