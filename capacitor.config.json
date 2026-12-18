@@ -1,0 +1,8 @@
+{
+  "appId": "com.koinonia.corojovem",
+  "appName": "Koinonia",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
