@@ -26,3 +26,11 @@ Os dados pessoais não são enviados ao GitHub. Eles permanecem no navegador/dis
 - sw.js — cache offline e atualização do PWA
 - version.json — versão publicada consultada pelo app
 - icons/koinonia.svg e favicon.svg — ícones vetoriais
+
+## Como instalar
+
+- **Android (Chrome):** abra o site, toque no menu ⋮ e escolha **Instalar app** ou **Adicionar à tela inicial**.
+- **iPhone (Safari):** abra o site, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
+- **Computador (Chrome/Edge):** use o ícone de instalação na barra de endereço ou o menu do navegador.
+
+O projeto atual é um PWA, não um APK. Para distribuir um APK Android, será necessário empacotar o PWA (por exemplo, com Trusted Web Activity/Bubblewrap) e configurar a assinatura Android.
