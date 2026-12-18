@@ -34,6 +34,17 @@ jobs:
           cp icons/koinonia.svg www/icons/
       - name: Criar projeto Android
         run: npx cap add android
+      - name: Aplicar ícone do Koinonia
+        run: |
+          sizes=(mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192)
+          for item in "${sizes[@]}"; do
+            density="${item%%:*}"
+            size="${item##*:}"
+            mkdir -p "android/app/src/main/res/mipmap-${density}"
+            convert icons/android-icon.webp -resize "${size}x${size}" "android/app/src/main/res/mipmap-${density}/ic_launcher.png"
+            cp "android/app/src/main/res/mipmap-${density}/ic_launcher.png" "android/app/src/main/res/mipmap-${density}/ic_launcher_round.png"
+          done
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
       - name: Sincronizar projeto
         run: npx cap sync android
       - name: Compilar APK
