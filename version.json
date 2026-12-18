@@ -1,6 +1,6 @@
 {
-  "version": "1.5.2",
+  "version": "1.5.3",
   "name": "Koinonia Aniversariantes",
   "released": "2026-12-18",
-  "notes": "Guia de instalação PWA e correção do acesso global ao verificador de atualizações."
+  "notes": "Preparação do pacote Android e verificação de versão remota no APK."
 }
