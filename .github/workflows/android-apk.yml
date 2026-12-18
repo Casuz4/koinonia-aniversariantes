@@ -45,7 +45,7 @@ jobs:
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Koinonia.apk
       - name: Ler versão do aplicativo
         id: version
-        run: echo "value=$(node -p \"require('./version.json').version\")" >> "$GITHUB_OUTPUT"
+        run: echo "value=$(jq -r '.version' version.json)" >> "$GITHUB_OUTPUT"
       - name: Publicar APK no GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
