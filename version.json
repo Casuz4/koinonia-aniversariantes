@@ -1,6 +1,6 @@
 {
-  "version": "1.5.1",
+  "version": "1.5.2",
   "name": "Koinonia Aniversariantes",
   "released": "2026-12-18",
-  "notes": "Adicionadas instruções de instalação PWA para Android, iPhone e computador, com botão de instalação quando disponível."
+  "notes": "Guia de instalação PWA e correção do acesso global ao verificador de atualizações."
 }
